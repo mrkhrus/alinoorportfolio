@@ -1,4 +1,5 @@
-# alinoordhuddi.me — allow search engines and AI crawlers
+# alinoordhuddi.me
+
 User-agent: *
 Allow: /
 
@@ -20,7 +21,16 @@ Allow: /
 User-agent: Google-Extended
 Allow: /
 
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
 User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
 Allow: /
 
 User-agent: CCBot
