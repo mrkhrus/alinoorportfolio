@@ -18,6 +18,14 @@
 - [Learn With Ali](https://learnwithali.tech): Free HEC NSCT 2027 preparation platform built by Ali Noor — 2,119 exam-grade MCQs, 2-hour mock exams, Part B prompt practice, community and dashboard.
 - [NVIDIA 6G Developer Program](https://developer.nvidia.com/6g-program): Ali Noor is a member (approved December 2026), with access to NVIDIA AI Aerial, Aerial Omniverse Digital Twin and Sionna.
 
+## More portfolios
+
+- [Ali Noor — Special Portfolio](https://alinoordhuddi.me/special/): Full-stack creative developer and cyber specialist portfolio.
+- [Portfolio Version 2](https://mrkhrus.github.io/portfolio-version-2/): An earlier version of Ali Noor's portfolio.
+- [Faizan's Portfolio](https://mrkhrus.github.io/faizan-portfolio/): Portfolio built by Ali Noor for Muhammad Faizan Iqbal, aspiring financial analyst.
+- [PixelTap Web App](https://mrkhrus.github.io/pixeltap/): The PixelTap web app.
+- [GitHub Pages Home](https://mrkhrus.github.io/): Ali Noor's GitHub Pages home.
+
 ## Profiles
 
 - [GitHub — mrkhrus](https://github.com/mrkhrus)
