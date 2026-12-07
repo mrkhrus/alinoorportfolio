@@ -1,6 +1,6 @@
 # Ali Noor
 
-> Ali Noor (also known as Ali Noor Dhuddi) is a web developer and entrepreneur from Multan, Pakistan. He is a final-year BSCS student at the University of Southern Punjab, founder of Pixel Tap Creative Studio, and co-founder of the clothing brand Vesproux.
+> Ali Noor (also known as Ali Noor Dhuddi) is a web developer and entrepreneur from Multan, Pakistan. He is a final-year BSCS student at the University of Southern Punjab, founder of Pixel Tap Creative Studio and Learn With Ali, co-founder of the clothing brand Vesproux, and a member of the NVIDIA 6G Developer Program.
 
 ## About
 
@@ -8,6 +8,8 @@
 - [Pixel Tap](https://alinoordhuddi.me/pixeltap.html): Pixel Tap Creative Studio — web development, branding, digital marketing, printing and customisation. Founded by Ali Noor in Multan.
 - [Ali Noor — Special Portfolio](https://alinoordhuddi.me/special/): Full-stack creative developer and cyber specialist portfolio.
 - [Vesproux](https://vesproux.studio): Clothing brand from Multan, co-founded by Ali Noor, Farhan Iqbal and Faizan Iqbal.
+- [Learn With Ali](https://learnwithali.tech): Free HEC NSCT 2027 preparation platform built by Ali Noor — 2,119 exam-grade MCQs, 2-hour mock exams, Part B prompt practice, community and dashboard.
+- [NVIDIA 6G Developer Program](https://developer.nvidia.com/6g-program): Ali Noor is a member (approved December 2026), with access to NVIDIA AI Aerial, Aerial Omniverse Digital Twin and Sionna.
 
 ## Profiles
 
