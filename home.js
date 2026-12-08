@@ -17,7 +17,25 @@ document.addEventListener('DOMContentLoaded', () => {
         editorial: { name: 'Editorial Resume', accent: [180, 70, 50], header: [45, 28, 22], layout: 'editorial' }
     };
 
-    const getResumeData = () => ({
+    // Issuer for each certificate, from the page's own JSON-LD (Person.hasCredential).
+    // Card titles are unique, so matching by name covers all 67, including the
+    // DigiSkills cards whose JSON-LD entries carry no verify URL.
+    const getCredentialIssuers = () => {
+        try {
+            const ld = document.querySelector('script[type="application/ld+json"]');
+            const graph = JSON.parse(ld?.textContent || '{}')['@graph'] || [];
+            const person = graph.find(item => item['@type'] === 'Person') || {};
+            const issuers = {};
+            (person.hasCredential || []).forEach(cred => {
+                if (cred.name && cred.recognizedBy?.name) issuers[cred.name] = cred.recognizedBy.name;
+            });
+            return issuers;
+        } catch (e) { return {}; }
+    };
+
+    const getResumeData = () => {
+        const issuers = getCredentialIssuers();
+        return {
         name: 'Ali Noor',
         role: 'Web Developer | Entrepreneur | Digital Marketing Specialist',
         location: 'Multan, Pakistan',
@@ -35,11 +53,16 @@ document.addEventListener('DOMContentLoaded', () => {
             name: item.querySelector('.project-title')?.innerText.trim() || '',
             description: item.querySelector('.project-description')?.innerText.trim() || ''
         })),
-        certificates: [...document.querySelectorAll('.certificate-card')].slice(0, 17).map(item => ({
-            name: item.querySelector('h4')?.innerText.trim() || '',
-            link: item.querySelector('.cert-verify')?.href || ''
-        })).filter(item => item.name)
-    });
+        certificates: [...document.querySelectorAll('.certificate-card')].map(item => {
+            const name = item.querySelector('h4')?.innerText.trim() || '';
+            return {
+                name,
+                link: item.querySelector('.cert-verify')?.href || '',
+                issuer: issuers[name] || ''
+            };
+        }).filter(item => item.name)
+        };
+    };
 
     const addWrappedText = (doc, text, x, y, width, lineHeight = 5) => {
         const lines = doc.splitTextToSize(text, width);
@@ -100,7 +123,7 @@ document.addEventListener('DOMContentLoaded', () => {
         heading('Selected Projects');
         data.projects.forEach(project => { doc.setTextColor(30, 30, 30); doc.setFont('helvetica', 'bold'); doc.setFontSize(9); doc.text(project.name, margin, y); y += 4; body(project.description, 8); });
         heading('Certificates and Verification');
-        data.certificates.forEach(certificate => { doc.setTextColor(40, 40, 40); doc.setFont('helvetica', 'normal'); doc.setFontSize(7.5); doc.text(certificate.name, margin, y); if (certificate.link) { doc.setTextColor(...style.accent); doc.textWithLink('Verify', pageWidth - margin - 18, y, { url: certificate.link }); } y += 4.5; if (y > 280) { doc.addPage(); y = 20; } });
+        data.certificates.forEach(certificate => { doc.setTextColor(40, 40, 40); doc.setFont('helvetica', 'normal'); doc.setFontSize(7.5); doc.text(certificate.issuer ? `${certificate.name} — ${certificate.issuer}` : certificate.name, margin, y); if (certificate.link) { doc.setTextColor(...style.accent); doc.textWithLink('Verify', pageWidth - margin - 18, y, { url: certificate.link }); } y += 4.5; if (y > 280) { doc.addPage(); y = 20; } });
 
         doc.setProperties({ title: `${data.name} - ${style.name}`, author: data.name, subject: style.name });
         doc.save(`Ali-Noor-${styleKey}-resume.pdf`);
