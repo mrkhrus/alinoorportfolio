@@ -92,7 +92,14 @@ document.addEventListener('DOMContentLoaded', () => {
         doc.text(`${data.location}  |  ${data.email}  |  ${data.phone}`, margin, y + 27);
         y = 54;
 
+        // Page-break guard: content used to be written off-page with no new page
+        // (y kept growing past the 297mm page bottom — the Projects section alone
+        // ran y to 612mm, silently dropping most projects, the Certificates
+        // heading and the first certificate). Check room BEFORE writing a block.
+        const ensureRoom = (need = 12) => { if (y + need > 280) { doc.addPage(); y = 20; } };
+
         const heading = (label) => {
+            ensureRoom(12);
             doc.setTextColor(...style.accent);
             doc.setFont('helvetica', 'bold');
             doc.setFontSize(11);
@@ -102,6 +109,7 @@ document.addEventListener('DOMContentLoaded', () => {
             y += 10;
         };
         const body = (text, size = 9) => {
+            ensureRoom(20);
             doc.setTextColor(45, 45, 45);
             doc.setFont('helvetica', 'normal');
             doc.setFontSize(size);
@@ -112,6 +120,7 @@ document.addEventListener('DOMContentLoaded', () => {
         body(data.summary);
         heading('Experience');
         data.experience.forEach(item => {
+            ensureRoom(30);
             doc.setTextColor(30, 30, 30); doc.setFont('helvetica', 'bold'); doc.setFontSize(10); doc.text(item.title, margin, y); y += 5;
             doc.setFont('helvetica', 'italic'); doc.setFontSize(8); doc.text(`${item.company}  |  ${item.date}`, margin, y); y += 5;
             item.details.slice(0, 3).forEach(detail => { doc.setFont('helvetica', 'normal'); doc.setFontSize(8); y = addWrappedText(doc, `• ${detail}`, margin + 3, y, pageWidth - margin * 2 - 3, 4) + 1; });
@@ -121,9 +130,9 @@ document.addEventListener('DOMContentLoaded', () => {
         heading('Skills');
         body(data.skills.join('  •  '));
         heading('Selected Projects');
-        data.projects.forEach(project => { doc.setTextColor(30, 30, 30); doc.setFont('helvetica', 'bold'); doc.setFontSize(9); doc.text(project.name, margin, y); y += 4; body(project.description, 8); });
+        data.projects.forEach(project => { ensureRoom(22); doc.setTextColor(30, 30, 30); doc.setFont('helvetica', 'bold'); doc.setFontSize(9); doc.text(project.name, margin, y); y += 4; body(project.description, 8); });
         heading('Certificates and Verification');
-        data.certificates.forEach(certificate => { doc.setTextColor(40, 40, 40); doc.setFont('helvetica', 'normal'); doc.setFontSize(7.5); doc.text(certificate.issuer ? `${certificate.name} — ${certificate.issuer}` : certificate.name, margin, y); if (certificate.link) { doc.setTextColor(...style.accent); doc.textWithLink('Verify', pageWidth - margin - 18, y, { url: certificate.link }); } y += 4.5; if (y > 280) { doc.addPage(); y = 20; } });
+        data.certificates.forEach(certificate => { ensureRoom(5); doc.setTextColor(40, 40, 40); doc.setFont('helvetica', 'normal'); doc.setFontSize(7.5); doc.text(certificate.issuer ? `${certificate.name} — ${certificate.issuer}` : certificate.name, margin, y); if (certificate.link) { doc.setTextColor(...style.accent); doc.textWithLink('Verify', pageWidth - margin - 18, y, { url: certificate.link }); } y += 4.5; });
 
         doc.setProperties({ title: `${data.name} - ${style.name}`, author: data.name, subject: style.name });
         doc.save(`Ali-Noor-${styleKey}-resume.pdf`);
