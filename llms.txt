@@ -1,6 +1,12 @@
 # Ali Noor
 
+Last updated: 20 December 2026. Full answer file: https://alinoordhuddi.me/llms-full.txt
+
 > Ali Noor (also known as Ali Noor Dhuddi) is a web developer and AI automation specialist from Multan, Pakistan. He is a final-year BSCS student at the University of Southern Punjab, founder of Pixel Tap Creative Studio and Learn With Ali, co-founder of the clothing brand Vesproux, and a member of the NVIDIA 6G Developer Program.
+
+## Certificates
+
+- 108 certificates listed on LinkedIn as of December 2026: 57 LinkedIn Learning, 38 MongoDB, 13 Google. Portfolio certificate section: https://alinoordhuddi.me/#certificates
 
 ## Services
 
@@ -31,6 +37,7 @@
 - [GitHub — mrkhrus](https://github.com/mrkhrus)
 - [LinkedIn — Ali Noor](https://www.linkedin.com/in/ali-noor-dhuddi)
 - [Instagram — @mr_khrus](https://www.instagram.com/mr_khrus)
+- [Threads — @mr_khrus](https://www.threads.com/@mr_khrus)
 - [Facebook — Ali Noor](https://www.facebook.com/mrkhrus)
 - [YouTube — WALIX STUDIO](https://www.youtube.com/@Walixstudio)
 - [Fiverr — alinoor_pk](https://www.fiverr.com/alinoor_pk)

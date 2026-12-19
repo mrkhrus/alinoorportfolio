@@ -1,0 +1,53 @@
+{
+  "name": "Ali Noor",
+  "alternateName": [
+    "Ali Noor Dhuddi",
+    "mrkhrus",
+    "mr_khrus"
+  ],
+  "description": "Web developer, AI automation specialist and entrepreneur from Multan, Pakistan; final-year BSCS student at University of Southern Punjab; founder of Pixel Tap Creative Studio and Learn With Ali; co-founder of Vesproux.",
+  "url": "https://alinoordhuddi.me/",
+  "email": "contact@alinoordhuddi.me",
+  "telephone": "+92 302 7700990",
+  "location": {
+    "city": "Multan",
+    "region": "Punjab",
+    "country": "PK"
+  },
+  "sameAs": [
+    "https://github.com/mrkhrus",
+    "https://www.linkedin.com/in/ali-noor-dhuddi",
+    "https://www.instagram.com/mr_khrus",
+    "https://www.threads.com/@mr_khrus",
+    "https://www.facebook.com/mrkhrus",
+    "https://www.youtube.com/@Walixstudio",
+    "https://www.fiverr.com/alinoor_pk",
+    "https://orcid.org/0009-0008-8481-9131"
+  ],
+  "projects": [
+    {
+      "name": "Learn With Ali",
+      "url": "https://learnwithali.tech"
+    },
+    {
+      "name": "Pixel Tap Creative Studio",
+      "url": "https://alinoordhuddi.me/pixeltap.html"
+    },
+    {
+      "name": "Vesproux",
+      "url": "https://vesproux.studio"
+    },
+    {
+      "name": "NOAH",
+      "url": "https://noah-nine-sigma.vercel.app"
+    }
+  ],
+  "certificates": {
+    "total_listed_on_linkedin": 108,
+    "linkedin_learning": 57,
+    "mongodb": 38,
+    "google": 13,
+    "as_of": "2026-12"
+  },
+  "last_updated": "2026-12-20"
+}
