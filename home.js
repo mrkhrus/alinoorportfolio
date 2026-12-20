@@ -18,7 +18,7 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     // Issuer for each certificate, from the page's own JSON-LD (Person.hasCredential).
-    // Card titles are unique, so matching by name covers all 108, including the
+    // Card titles are unique, so matching by name covers all 116, including the
     // DigiSkills cards whose JSON-LD entries carry no verify URL.
     const getCredentialIssuers = () => {
         try {
@@ -487,51 +487,96 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     // ============ CERTIFICATE PDF RENDERING ============
-    if (typeof pdfjsLib !== 'undefined') {
+    // Lazy: each PDF thumbnail renders only when its card nears the viewport,
+    // max 2 at a time, with a visible placeholder and a fallback link on
+    // failure. (Previously all 17 PDFs rendered at page load at once, so on
+    // slow connections previews appeared very late or never.)
+    const certCanvases = [...document.querySelectorAll('.cert-canvas')];
+    const pdfAvailable = typeof pdfjsLib !== 'undefined';
+    if (pdfAvailable) {
         pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    }
 
-        const certCanvases = document.querySelectorAll('.cert-canvas');
-        certCanvases.forEach(canvas => {
-            const pdfUrl = canvas.getAttribute('data-pdf');
-            if (pdfUrl) {
-                renderPdfThumbnail(pdfUrl, canvas);
-            }
-        });
+    const showCertFallback = (canvas, message) => {
+        const parent = canvas.parentElement;
+        if (!parent) return;
+        const pdfUrl = canvas.getAttribute('data-pdf') || '';
+        parent.innerHTML = `<div class="cert-loading cert-fallback">
+            <i class="fas fa-file-pdf"></i>
+            <span>${message}</span>
+            ${pdfUrl ? `<a class="cert-pdf-open" href="${pdfUrl}" target="_blank" rel="noopener">Open certificate PDF</a>` : ''}
+        </div>`;
+    };
 
-        async function renderPdfThumbnail(url, canvas) {
-            try {
-                const pdf = await pdfjsLib.getDocument(url).promise;
-                const page = await pdf.getPage(1);
-                const viewport = page.getViewport({ scale: 1 });
+    const showCertPlaceholder = (canvas) => {
+        const parent = canvas.parentElement;
+        if (!parent || parent.querySelector('.cert-loading')) return;
+        canvas.style.display = 'none';
+        const ph = document.createElement('div');
+        ph.className = 'cert-loading';
+        ph.innerHTML = '<span class="cert-spinner" aria-hidden="true"></span><span>Loading certificate…</span>';
+        parent.appendChild(ph);
+    };
 
-                // Scale to fit canvas container
-                const containerWidth = canvas.parentElement.offsetWidth || 400;
-                const scale = containerWidth / viewport.width;
-                const scaledViewport = page.getViewport({ scale: scale * 2 }); // 2x for retina
-
-                canvas.width = scaledViewport.width;
-                canvas.height = scaledViewport.height;
-                canvas.style.width = '100%';
-                canvas.style.height = 'auto';
-
-                const ctx = canvas.getContext('2d');
-                await page.render({
-                    canvasContext: ctx,
-                    viewport: scaledViewport
-                }).promise;
-            } catch (err) {
-                console.warn('PDF render failed for:', url, err);
-                // Show fallback
-                const parent = canvas.parentElement;
-                parent.innerHTML = `<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;color:var(--text-muted);gap:8px;">
-                    <i class="fas fa-file-pdf" style="font-size:2.5rem;color:var(--accent-1);"></i>
-                    <span style="font-size:0.85rem;">PDF Certificate</span>
-                </div>`;
-            }
+    const renderQueue = [];
+    let renderingNow = 0;
+    const pumpRenderQueue = () => {
+        while (renderingNow < 2 && renderQueue.length) {
+            const canvas = renderQueue.shift();
+            renderingNow++;
+            renderPdfThumbnail(canvas).finally(() => { renderingNow--; pumpRenderQueue(); });
         }
+    };
 
-        // Certificate Modal
-        const certModal = document.getElementById('certModal');
+    async function renderPdfThumbnail(canvas) {
+        const url = canvas.getAttribute('data-pdf');
+        if (!url) return;
+        if (!pdfAvailable) { showCertFallback(canvas, 'Preview unavailable'); return; }
+        try {
+            const load = pdfjsLib.getDocument(url).promise;
+            const pdf = await Promise.race([
+                load,
+                new Promise((_, reject) => setTimeout(() => reject(new Error('PDF load timeout')), 20000))
+            ]);
+            const page = await pdf.getPage(1);
+            const base = page.getViewport({ scale: 1 });
+            const containerWidth = Math.min(canvas.parentElement?.offsetWidth || 400, 600);
+            const scale = (containerWidth / base.width) * Math.min(window.devicePixelRatio || 1, 1.5);
+            const viewport = page.getViewport({ scale });
+            canvas.width = viewport.width;
+            canvas.height = viewport.height;
+            canvas.style.width = '100%';
+            canvas.style.height = 'auto';
+            await page.render({ canvasContext: canvas.getContext('2d'), viewport }).promise;
+            canvas.parentElement?.querySelector('.cert-loading')?.remove();
+            canvas.style.display = '';
+        } catch (err) {
+            console.warn('PDF render failed for:', url, err);
+            showCertFallback(canvas, 'Preview could not load');
+        }
+    }
+
+    certCanvases.forEach(showCertPlaceholder);
+    if ('IntersectionObserver' in window) {
+        const certObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    certObserver.unobserve(entry.target);
+                    renderQueue.push(entry.target);
+                    pumpRenderQueue();
+                }
+            });
+        }, { rootMargin: '600px 0px' });
+        certCanvases.forEach(canvas => certObserver.observe(canvas));
+    } else {
+        certCanvases.forEach(canvas => renderQueue.push(canvas));
+        pumpRenderQueue();
+    }
+
+    // Certificate Modal (click a PDF card to view full-size; falls back to
+    // opening the PDF directly if pdf.js failed to load from the CDN)
+    const certModal = document.getElementById('certModal');
+    if (certModal) {
         const certModalCanvas = document.getElementById('certModalCanvas');
         const certModalClose = document.getElementById('certModalClose');
         const certModalOverlay = certModal.querySelector('.cert-modal-overlay');
@@ -540,22 +585,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
         document.querySelectorAll('.certificate-card').forEach(card => {
             card.addEventListener('click', async (e) => {
-                // Don't open modal if clicking verify link
-                if (e.target.closest('.cert-verify')) return;
-
+                if (e.target.closest('.cert-verify, .cert-pdf-open')) return;
                 const canvas = card.querySelector('.cert-canvas');
-                if (!canvas) return;
-                const pdfUrl = canvas.getAttribute('data-pdf');
+                const pdfUrl = canvas?.getAttribute('data-pdf');
                 if (!pdfUrl) return;
+                if (!pdfAvailable) { window.open(pdfUrl, '_blank', 'noopener'); return; }
 
-                // Show modal
                 certModal.classList.add('active');
                 document.body.style.overflow = 'hidden';
-
-                // Set download link
                 certModalDownload.href = pdfUrl;
-
-                // Set verify link
                 const verifyLink = card.querySelector('.cert-verify');
                 if (verifyLink) {
                     certModalVerify.href = verifyLink.href;
@@ -563,18 +601,16 @@ document.addEventListener('DOMContentLoaded', () => {
                 } else {
                     certModalVerify.style.display = 'none';
                 }
-
-                // Render full-size PDF in modal
                 try {
                     const pdf = await pdfjsLib.getDocument(pdfUrl).promise;
                     const page = await pdf.getPage(1);
                     const viewport = page.getViewport({ scale: 2 });
                     certModalCanvas.width = viewport.width;
                     certModalCanvas.height = viewport.height;
-                    const ctx = certModalCanvas.getContext('2d');
-                    await page.render({ canvasContext: ctx, viewport: viewport }).promise;
+                    await page.render({ canvasContext: certModalCanvas.getContext('2d'), viewport }).promise;
                 } catch (err) {
                     console.warn('Modal PDF render failed:', err);
+                    window.open(pdfUrl, '_blank', 'noopener');
                 }
             });
         });

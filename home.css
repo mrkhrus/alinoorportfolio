@@ -2019,3 +2019,30 @@ section {
         grid-template-columns: 1fr;
     }
 }
+
+/* Certificate PDF loading placeholder / fallback */
+.cert-loading {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    color: var(--text-muted, #9a9ab0);
+    font-size: 0.85rem;
+    text-align: center;
+    padding: 12px;
+}
+.cert-spinner {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 3px solid rgba(255, 255, 255, 0.15);
+    border-top-color: var(--accent-1, #00d4ff);
+    animation: cert-spin 0.8s linear infinite;
+}
+@keyframes cert-spin { to { transform: rotate(360deg); } }
+.cert-fallback .fa-file-pdf { font-size: 2.5rem; color: var(--accent-1, #00d4ff); }
+.cert-pdf-open { color: var(--accent-1, #00d4ff); font-weight: 600; }
+.cert-pdf-open:hover { text-decoration: underline; }
