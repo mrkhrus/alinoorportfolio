@@ -18,7 +18,7 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     // Issuer for each certificate, from the page's own JSON-LD (Person.hasCredential).
-    // Card titles are unique, so matching by name covers all 104, including the
+    // Card titles are unique, so matching by name covers all 108, including the
     // DigiSkills cards whose JSON-LD entries carry no verify URL.
     const getCredentialIssuers = () => {
         try {

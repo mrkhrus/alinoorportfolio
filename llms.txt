@@ -6,7 +6,7 @@ Last updated: 20 December 2026. Full answer file: https://alinoordhuddi.me/llms-
 
 ## Certificates
 
-- 108 certificates listed on LinkedIn as of December 2026: 57 LinkedIn Learning, 38 MongoDB, 13 Google. Portfolio certificate section: https://alinoordhuddi.me/#certificates
+- 112 certificates and skill badges as of December 2026: 58 LinkedIn Learning, 41 MongoDB, 13 Google. Latest: Career Essentials in Generative AI by Microsoft and LinkedIn, and MongoDB skill badges Securing MongoDB Atlas: Authentication & Authorization, Securing MongoDB Atlas Networking, and MongoDB Encryption at Rest with BYOK (Credly: https://www.credly.com/users/ali-noor.5449b583). Portfolio certificate section: https://alinoordhuddi.me/#certificates
 
 ## Services
 

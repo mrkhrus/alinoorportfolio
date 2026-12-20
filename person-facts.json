@@ -43,11 +43,18 @@
     }
   ],
   "certificates": {
-    "total_listed_on_linkedin": 108,
-    "linkedin_learning": 57,
-    "mongodb": 38,
+    "total": 112,
+    "linkedin_learning": 58,
+    "mongodb": 41,
     "google": 13,
-    "as_of": "2026-12"
+    "as_of": "2026-12",
+    "latest": [
+      "Career Essentials in Generative AI by Microsoft and LinkedIn",
+      "Securing MongoDB Atlas: Authentication & Authorization",
+      "Securing MongoDB Atlas Networking",
+      "MongoDB Encryption at Rest with BYOK"
+    ],
+    "credly": "https://www.credly.com/users/ali-noor.5449b583"
   },
   "last_updated": "2026-12-20"
 }
