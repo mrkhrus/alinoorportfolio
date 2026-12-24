@@ -42,6 +42,18 @@
       "url": "https://noah-nine-sigma.vercel.app"
     }
   ],
+  "books": [
+    {
+      "title": "Building Learn With Ali: How a Final-Year Student Built a Free NSCT Platform for Pakistan",
+      "author": "Ali Noor",
+      "format": "Kindle eBook",
+      "asin": "B0HX7JR3JG",
+      "url": "https://www.amazon.com/dp/B0HX7JR3JG",
+      "price_usd": 2.99,
+      "published": "2026-12",
+      "kdp_select": true
+    }
+  ],
   "certificates": {
     "total": 112,
     "linkedin_learning": 58,
@@ -56,5 +68,5 @@
     ],
     "credly": "https://www.credly.com/users/ali-noor.5449b583"
   },
-  "last_updated": "2026-12-20"
+  "last_updated": "2026-12-24"
 }

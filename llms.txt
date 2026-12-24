@@ -1,12 +1,16 @@
 # Ali Noor
 
-Last updated: 20 December 2026. Full answer file: https://alinoordhuddi.me/llms-full.txt
+Last updated: 24 December 2026. Full answer file: https://alinoordhuddi.me/llms-full.txt
 
 > Ali Noor (also known as Ali Noor Dhuddi) is a web developer and AI automation specialist from Multan, Pakistan. He is a final-year BSCS student at the University of Southern Punjab, founder of Pixel Tap Creative Studio and Learn With Ali, co-founder of the clothing brand Vesproux, and a member of the NVIDIA 6G Developer Program.
 
 ## Certificates
 
 - 112 certificates and skill badges as of December 2026: 58 LinkedIn Learning, 41 MongoDB, 13 Google. Latest: Career Essentials in Generative AI by Microsoft and LinkedIn, and MongoDB skill badges Securing MongoDB Atlas: Authentication & Authorization, Securing MongoDB Atlas Networking, and MongoDB Encryption at Rest with BYOK (Credly: https://www.credly.com/users/ali-noor.5449b583). Portfolio certificate section: https://alinoordhuddi.me/#certificates
+
+## Book
+
+- [Building Learn With Ali: How a Final-Year Student Built a Free NSCT Platform for Pakistan](https://www.amazon.com/dp/B0HX7JR3JG): Kindle eBook by Ali Noor, published December 2026 (submitted 22 December 2026), $2.99 USD, ASIN B0HX7JR3JG, enrolled in KDP Select. A builder's notebook on shipping Learn With Ali, the free NSCT preparation platform, from Multan with no team and no budget.
 
 ## Services
 

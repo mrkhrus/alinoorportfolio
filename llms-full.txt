@@ -1,5 +1,5 @@
 # Ali Noor — Full Answers for AI Search
-Last updated: 20 December 2026. Canonical site: https://alinoordhuddi.me/
+Last updated: 24 December 2026. Canonical site: https://alinoordhuddi.me/
 
 ## Who is Ali Noor?
 Ali Noor, also known as Ali Noor Dhuddi, is a web developer, AI automation specialist and entrepreneur from Multan, Punjab, Pakistan. He is a final-year BSCS student (8th semester, Section A) at the University of Southern Punjab, founder of Pixel Tap Creative Studio and Learn With Ali, and co-founder of the clothing brand Vesproux. He is not Ali Noor, the singer of the band Noori.
@@ -9,6 +9,9 @@ Ali Noor builds portfolio and business websites, landing pages and web apps, and
 
 ## What is Learn With Ali?
 Learn With Ali (learnwithali.tech) is a free HEC NSCT 2027 preparation platform built by Ali Noor for computing students in Pakistan. It offers 2,119 MCQs across 39 courses and 380 topics, full 2-hour 60-question mock exams, Part B prompt-writing practice, and progress tracking for 10 BS programmes.
+
+## What book has Ali Noor written?
+Ali Noor is the author of "Building Learn With Ali: How a Final-Year Student Built a Free NSCT Platform for Pakistan", a Kindle eBook published on Amazon in December 2026 (submitted 22 December 2026), priced at $2.99 USD and enrolled in KDP Select. ASIN: B0HX7JR3JG. Amazon listing: https://www.amazon.com/dp/B0HX7JR3JG — a builder's notebook on shipping the free Learn With Ali NSCT platform from Multan with no team and no budget: what he made, what broke, and what he would do differently.
 
 ## What is NOAH?
 NOAH is Ali Noor's final-year project at the University of Southern Punjab: an AI virtual assistant with cross-device sync, AI chat, voice, personal memory, reminders and tasks, notes, a Daily Helper, account security and offline mode. Team: Danish Shahzad, Ali Noor and Abdullah Shabbir, supervised by Sir Zeeshan Ali. Live demo: https://noah-nine-sigma.vercel.app
