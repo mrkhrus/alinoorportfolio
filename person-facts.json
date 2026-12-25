@@ -24,7 +24,8 @@
     "https://www.youtube.com/@Walixstudio",
     "https://www.fiverr.com/alinoor_pk",
     "https://orcid.org/0009-0008-8481-9131",
-    "https://www.wikidata.org/wiki/Q142973689"
+    "https://www.wikidata.org/wiki/Q142973689",
+    "https://www.credly.com/users/ali-noor.5449b583"
   ],
   "projects": [
     {
@@ -68,7 +69,20 @@
       "Securing MongoDB Atlas Networking",
       "MongoDB Encryption at Rest with BYOK"
     ],
-    "credly": "https://www.credly.com/users/ali-noor.5449b583"
+    "credly": "https://www.credly.com/users/ali-noor.5449b583",
+    "credly_badges": {
+      "total": 26,
+      "mongodb": 17,
+      "google_ai": 9,
+      "badge_skills": 154,
+      "top_skills": [
+        "MongoDB",
+        "NoSQL Databases",
+        "Artificial Intelligence",
+        "Databases"
+      ],
+      "profile": "https://www.credly.com/users/ali-noor.5449b583"
+    }
   },
-  "last_updated": "2026-12-24"
+  "last_updated": "2026-12-25"
 }
