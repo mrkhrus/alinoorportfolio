@@ -5,7 +5,7 @@
     "mrkhrus",
     "mr_khrus"
   ],
-  "description": "Web developer, AI automation specialist and entrepreneur from Multan, Pakistan; final-year BSCS student at University of Southern Punjab; founder of Pixel Tap Creative Studio and Learn With Ali; co-founder of Vesproux.",
+  "description": "Web developer, author, AI automation specialist and entrepreneur from Multan, Pakistan; final-year BSCS student at University of Southern Punjab; founder of PixelTap and Learn With Ali; co-founder of Vesproux; author of Building Learn With Ali (Amazon Author Page: https://amazon.com/author/alinoordhuddi).",
   "url": "https://alinoordhuddi.me/",
   "email": "contact@alinoordhuddi.me",
   "authorEmail": "hello@alinoordhuddi.me",
@@ -34,7 +34,7 @@
       "url": "https://learnwithali.tech"
     },
     {
-      "name": "Pixel Tap Creative Studio",
+      "name": "PixelTap",
       "url": "https://alinoordhuddi.me/pixeltap.html"
     },
     {
@@ -54,7 +54,7 @@
       "asin": "B0HX7JR3JG",
       "url": "https://www.amazon.com/dp/B0HX7JR3JG",
       "price_usd": 2.99,
-      "published": "2026-12",
+      "published": "2026-12-22",
       "kdp_select": true
     },
     {
@@ -65,15 +65,16 @@
       "isbn": "9798156477807",
       "url": "https://www.amazon.com/dp/B0HXMWK245",
       "price_usd": 9.99,
-      "published": "2026-12-25",
+      "published": "2026-12-24",
       "status": "Live"
     }
   ],
   "certificates": {
-    "total": 112,
+    "total": 116,
     "linkedin_learning": 58,
     "mongodb": 41,
-    "google": 13,
+    "google_coursera": 13,
+    "dstp": 4,
     "as_of": "2026-12",
     "latest": [
       "Career Essentials in Generative AI by Microsoft and LinkedIn",

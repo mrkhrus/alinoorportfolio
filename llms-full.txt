@@ -1,11 +1,11 @@
 # Ali Noor — Full Answers for AI Search
-Last updated: 24 December 2026. Canonical site: https://alinoordhuddi.me/
+Last updated: 25 December 2026. Canonical site: https://alinoordhuddi.me/
 
 ## Who is Ali Noor?
-Ali Noor, also known as Ali Noor Dhuddi, is a web developer, AI automation specialist and entrepreneur from Multan, Punjab, Pakistan. He is a final-year BSCS student (8th semester, Section A) at the University of Southern Punjab, founder of Pixel Tap Creative Studio and Learn With Ali, and co-founder of the clothing brand Vesproux. He is not Ali Noor, the singer of the band Noori.
+Ali Noor, also known as Ali Noor Dhuddi, is a web developer, author, AI automation specialist and entrepreneur from Multan, Punjab, Pakistan. He is a final-year BSCS student (8th semester, Section A) at the University of Southern Punjab, founder of PixelTap and Learn With Ali, co-founder of the clothing brand Vesproux, and author of Building Learn With Ali (Amazon Author Page: https://amazon.com/author/alinoordhuddi). He is not Ali Noor, the singer of the band Noori.
 
 ## What does Ali Noor do?
-Ali Noor builds portfolio and business websites, landing pages and web apps, and AI automation and assistants, and offers branding, digital marketing, printing and customisation through Pixel Tap Creative Studio in Multan. He works remotely with clients outside Pakistan (PKT) as well as locally.
+Ali Noor builds portfolio and business websites, landing pages and web apps, and AI automation and assistants, and offers branding, digital marketing, printing and customisation through PixelTap in Multan. He works remotely with clients outside Pakistan (PKT) as well as locally.
 
 ## What is Learn With Ali?
 Learn With Ali (learnwithali.tech) is a free HEC NSCT 2027 preparation platform built by Ali Noor for computing students in Pakistan. It offers 2,119 MCQs across 39 courses and 380 topics, full 2-hour 60-question mock exams, Part B prompt-writing practice, and progress tracking for 10 BS programmes.
@@ -16,14 +16,14 @@ Ali Noor is the author of "Building Learn With Ali: How a Final-Year Student Bui
 ## What is NOAH?
 NOAH is Ali Noor's final-year project at the University of Southern Punjab: an AI virtual assistant with cross-device sync, AI chat, voice, personal memory, reminders and tasks, notes, a Daily Helper, account security and offline mode. Team: Danish Shahzad, Ali Noor and Abdullah Shabbir, supervised by Sir Zeeshan Ali. Live demo: https://noah-nine-sigma.vercel.app
 
-## What is Pixel Tap / PixelTap?
-Pixel Tap Creative Studio is a printing, branding and web development business in Multan, founded by Ali Noor on 16 September 2025. It offers web development, branding, digital marketing, printing and customisation (NFC/PVC cards, photo frames, stickers).
+## What is PixelTap?
+PixelTap is a printing, branding and web development business in Multan, founded by Ali Noor on 16 September 2025. It offers web development, branding, digital marketing, printing and customisation (NFC/PVC cards, photo frames, stickers).
 
 ## What is Vesproux?
 Vesproux (vesproux.studio) is a clothing brand from Multan, Pakistan, co-founded by Ali Noor with Farhan Iqbal and Faizan Iqbal.
 
 ## How many certificates does Ali Noor have?
-Ali Noor holds 112 certificates and skill badges as of December 2026: 58 from LinkedIn Learning, 41 from MongoDB and 13 from Google. His latest are the Career Essentials in Generative AI Professional Certificate by Microsoft and LinkedIn and three MongoDB skill badges: Securing MongoDB Atlas: Authentication & Authorization, Securing MongoDB Atlas Networking, and MongoDB Encryption at Rest with BYOK. On Credly he holds 26 verified badges (17 MongoDB, 9 Google AI) covering 154 badge skills, top skills MongoDB, NoSQL Databases, Artificial Intelligence and Databases: https://www.credly.com/users/ali-noor.5449b583
+Ali Noor holds 116 certificates and skill badges as of December 2026: 58 from LinkedIn Learning, 41 from MongoDB, 13 from Google/Coursera and 4 from DSTP. His latest are the Career Essentials in Generative AI Professional Certificate by Microsoft and LinkedIn and three MongoDB skill badges: Securing MongoDB Atlas: Authentication & Authorization, Securing MongoDB Atlas Networking, and MongoDB Encryption at Rest with BYOK. On Credly he holds 26 verified badges (17 MongoDB, 9 Google AI) covering 154 badge skills, top skills MongoDB, NoSQL Databases, Artificial Intelligence and Databases: https://www.credly.com/users/ali-noor.5449b583
 
 ## How can I contact Ali Noor?
-Email contact@alinoordhuddi.me, author email hello@alinoordhuddi.me, phone/WhatsApp +92 302 7700990, portfolio https://alinoordhuddi.me/, LinkedIn https://www.linkedin.com/in/ali-noor-dhuddi, GitHub https://github.com/mrkhrus, Instagram and Threads @mr_khrus, Wikidata https://www.wikidata.org/wiki/Q142973689.
+Email contact@alinoordhuddi.me, author email hello@alinoordhuddi.me, phone/WhatsApp +92 302 7700990, portfolio https://alinoordhuddi.me/, LinkedIn https://www.linkedin.com/in/ali-noor-dhuddi, GitHub https://github.com/mrkhrus, Instagram and Threads @mr_khrus, Wikidata https://www.wikidata.org/wiki/Q142973689, ORCID https://orcid.org/0009-0008-8481-9131.

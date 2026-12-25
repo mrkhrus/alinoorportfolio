@@ -290,7 +290,7 @@ document.addEventListener('DOMContentLoaded', () => {
         'Entrepreneur',
         'Creative Designer',
         'Digital Marketer',
-        'Owner of Pixel Tap'
+        'Founder of PixelTap'
     ];
     let titleIndex = 0;
     let charIndex = 0;
