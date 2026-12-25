@@ -40,7 +40,7 @@ document.addEventListener('DOMContentLoaded', () => {
         name: 'Ali Noor',
         role: 'Web Developer | Entrepreneur | Digital Marketing Specialist',
         location: 'Multan, Pakistan',
-        email: 'contact@alinoordhuddi.me',
+        email: 'hello@alinoordhuddi.me',
         phone: '+92 302 7700990',
         summary: document.querySelector('.hero-description')?.innerText.trim() || 'Computer Science student, founder, and digital builder creating useful web experiences.',
         experience: [...document.querySelectorAll('.timeline-item')].map(item => ({
@@ -471,7 +471,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const message = formData.get('message');
 
         // Create mailto link
-        const mailtoLink = `mailto:contact@alinoordhuddi.me?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`)}`;
+        const mailtoLink = `mailto:hello@alinoordhuddi.me?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`)}`;
         window.location.href = mailtoLink;
 
         // Show success feedback
