@@ -487,143 +487,77 @@ document.addEventListener('DOMContentLoaded', () => {
         }, 3000);
     });
 
-    // ============ CERTIFICATE PDF RENDERING ============
-    // Lazy: each PDF thumbnail renders only when its card nears the viewport,
-    // max 2 at a time, with a visible placeholder and a fallback link on
-    // failure. (Previously all 17 PDFs rendered at page load at once, so on
-    // slow connections previews appeared very late or never.)
-    const certCanvases = [...document.querySelectorAll('.cert-canvas')];
-    const pdfAvailable = typeof pdfjsLib !== 'undefined';
-    if (pdfAvailable) {
-        pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-    }
-
-    const showCertFallback = (canvas, message) => {
-        const parent = canvas.parentElement;
-        if (!parent) return;
-        const pdfUrl = canvas.getAttribute('data-pdf') || '';
-        parent.innerHTML = `<div class="cert-loading cert-fallback">
-            <i class="fas fa-file-pdf"></i>
-            <span>${message}</span>
-            ${pdfUrl ? `<a class="cert-pdf-open" href="${pdfUrl}" target="_blank" rel="noopener">Open certificate PDF</a>` : ''}
-        </div>`;
+    // ============ CERTIFICATE THUMBNAILS ============
+    // Thumbnails are Ali's original certificates (PDF first pages, LinkedIn
+    // Learning certificate images, Credly badge images), pre-rendered as
+    // 640px WebP data URIs in per-category files. A category file loads only
+    // when a card of that category nears the viewport or its filter is
+    // chosen, so initial page load carries none of them. Previously the 17
+    // PDF cards downloaded ~5.5 MB of PDFs and rasterized them with pdf.js
+    // on the visitor's phone (long spinner on slow data), and the other 99
+    // cards showed only an icon. Cards without an obtainable original keep
+    // their icon placeholder. Clicking a thumbnail opens the original
+    // PDF / verify page.
+    const certThumbImgs = [...document.querySelectorAll('.cert-thumb')];
+    const certThumbFiles = {
+        coursera: 'cert-thumbs-coursera.js',
+        linkedin: 'cert-thumbs-linkedin.js',
+        mongodb: 'cert-thumbs-mongodb.js'
     };
-
-    const showCertPlaceholder = (canvas) => {
-        const parent = canvas.parentElement;
-        if (!parent || parent.querySelector('.cert-loading')) return;
-        canvas.style.display = 'none';
-        const ph = document.createElement('div');
-        ph.className = 'cert-loading';
-        ph.innerHTML = '<span class="cert-spinner" aria-hidden="true"></span><span>Loading certificate…</span>';
-        parent.appendChild(ph);
-    };
-
-    const renderQueue = [];
-    let renderingNow = 0;
-    const pumpRenderQueue = () => {
-        while (renderingNow < 2 && renderQueue.length) {
-            const canvas = renderQueue.shift();
-            renderingNow++;
-            renderPdfThumbnail(canvas).finally(() => { renderingNow--; pumpRenderQueue(); });
-        }
-    };
-
-    async function renderPdfThumbnail(canvas) {
-        const url = canvas.getAttribute('data-pdf');
-        if (!url) return;
-        if (!pdfAvailable) { showCertFallback(canvas, 'Preview unavailable'); return; }
-        try {
-            const load = pdfjsLib.getDocument(url).promise;
-            const pdf = await Promise.race([
-                load,
-                new Promise((_, reject) => setTimeout(() => reject(new Error('PDF load timeout')), 20000))
-            ]);
-            const page = await pdf.getPage(1);
-            const base = page.getViewport({ scale: 1 });
-            const containerWidth = Math.min(canvas.parentElement?.offsetWidth || 400, 600);
-            const scale = (containerWidth / base.width) * Math.min(window.devicePixelRatio || 1, 1.5);
-            const viewport = page.getViewport({ scale });
-            canvas.width = viewport.width;
-            canvas.height = viewport.height;
-            canvas.style.width = '100%';
-            canvas.style.height = 'auto';
-            await page.render({ canvasContext: canvas.getContext('2d'), viewport }).promise;
-            canvas.parentElement?.querySelector('.cert-loading')?.remove();
-            canvas.style.display = '';
-        } catch (err) {
-            console.warn('PDF render failed for:', url, err);
-            showCertFallback(canvas, 'Preview could not load');
-        }
-    }
-
-    certCanvases.forEach(showCertPlaceholder);
-    if ('IntersectionObserver' in window) {
-        const certObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    certObserver.unobserve(entry.target);
-                    renderQueue.push(entry.target);
-                    pumpRenderQueue();
-                }
+    const certThumbState = {};
+    const applyCertThumbs = (cat) => {
+        const thumbs = window.CERT_THUMBS || {};
+        certThumbImgs
+            .filter(img => img.getAttribute('data-thumb-cat') === cat)
+            .forEach(img => {
+                const uri = thumbs[img.getAttribute('data-thumb')];
+                if (!uri || img.src) return;
+                img.addEventListener('load', () => {
+                    img.hidden = false;
+                    img.closest('.cert-preview')?.querySelector('.cert-placeholder')?.remove();
+                }, { once: true });
+                img.src = uri;
             });
-        }, { rootMargin: '600px 0px' });
-        certCanvases.forEach(canvas => certObserver.observe(canvas));
-    } else {
-        certCanvases.forEach(canvas => renderQueue.push(canvas));
-        pumpRenderQueue();
-    }
-
-    // Certificate Modal (click a PDF card to view full-size; falls back to
-    // opening the PDF directly if pdf.js failed to load from the CDN)
-    const certModal = document.getElementById('certModal');
-    if (certModal) {
-        const certModalCanvas = document.getElementById('certModalCanvas');
-        const certModalClose = document.getElementById('certModalClose');
-        const certModalOverlay = certModal.querySelector('.cert-modal-overlay');
-        const certModalDownload = document.getElementById('certModalDownload');
-        const certModalVerify = document.getElementById('certModalVerify');
-
-        document.querySelectorAll('.certificate-card').forEach(card => {
-            card.addEventListener('click', async (e) => {
-                if (e.target.closest('.cert-verify, .cert-pdf-open')) return;
-                const canvas = card.querySelector('.cert-canvas');
-                const pdfUrl = canvas?.getAttribute('data-pdf');
-                if (!pdfUrl) return;
-                if (!pdfAvailable) { window.open(pdfUrl, '_blank', 'noopener'); return; }
-
-                certModal.classList.add('active');
-                document.body.style.overflow = 'hidden';
-                certModalDownload.href = pdfUrl;
-                const verifyLink = card.querySelector('.cert-verify');
-                if (verifyLink) {
-                    certModalVerify.href = verifyLink.href;
-                    certModalVerify.style.display = '';
-                } else {
-                    certModalVerify.style.display = 'none';
-                }
-                try {
-                    const pdf = await pdfjsLib.getDocument(pdfUrl).promise;
-                    const page = await pdf.getPage(1);
-                    const viewport = page.getViewport({ scale: 2 });
-                    certModalCanvas.width = viewport.width;
-                    certModalCanvas.height = viewport.height;
-                    await page.render({ canvasContext: certModalCanvas.getContext('2d'), viewport }).promise;
-                } catch (err) {
-                    console.warn('Modal PDF render failed:', err);
-                    window.open(pdfUrl, '_blank', 'noopener');
-                }
+    };
+    const loadCertThumbCat = (cat) => {
+        if (!certThumbFiles[cat] || certThumbState[cat]) return;
+        certThumbState[cat] = 'loading';
+        const s = document.createElement('script');
+        s.src = certThumbFiles[cat];
+        s.onload = () => { certThumbState[cat] = 'loaded'; applyCertThumbs(cat); };
+        // On error placeholders stay; each is already a working link to the
+        // original certificate, never an endless spinner.
+        s.onerror = () => { certThumbState[cat] = 'failed'; };
+        document.head.appendChild(s);
+    };
+    if (certThumbImgs.length) {
+        if ('IntersectionObserver' in window) {
+            const certIo = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        loadCertThumbCat(entry.target.getAttribute('data-thumb-cat'));
+                        certIo.unobserve(entry.target);
+                    }
+                });
+            }, { rootMargin: '800px 0px' });
+            certThumbImgs.forEach(img => certIo.observe(img));
+        } else {
+            Object.keys(certThumbFiles).forEach(loadCertThumbCat);
+        }
+        document.querySelectorAll('.cert-filter').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const f = btn.getAttribute('data-filter');
+                if (f === 'dstp') loadCertThumbCat('coursera');
+                else if (f !== 'all') loadCertThumbCat(f);
             });
         });
-
-        const closeModal = () => {
-            certModal.classList.remove('active');
-            document.body.style.overflow = '';
-        };
-        certModalClose.addEventListener('click', closeModal);
-        certModalOverlay.addEventListener('click', closeModal);
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') closeModal();
+        document.querySelectorAll('.certificate-card').forEach(card => {
+            const link = card.querySelector('.cert-thumb-link');
+            if (!link) return;
+            card.addEventListener('click', (e) => {
+                if (e.target.closest('a')) return;
+                window.open(link.href, '_blank', 'noopener');
+            });
         });
     }
 

@@ -1550,83 +1550,6 @@ section {
     .cert-filter { flex: 1 1 100%; }
 }
 
-/* Certificate Modal */
-.cert-modal {
-    position: fixed;
-    inset: 0;
-    z-index: 10000;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    opacity: 0;
-    visibility: hidden;
-    transition: var(--transition-medium);
-}
-
-.cert-modal.active {
-    opacity: 1;
-    visibility: visible;
-}
-
-.cert-modal-overlay {
-    position: absolute;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.85);
-    backdrop-filter: blur(10px);
-}
-
-.cert-modal-content {
-    position: relative;
-    max-width: 900px;
-    width: 90%;
-    max-height: 90vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 20px;
-}
-
-.cert-modal-close {
-    position: absolute;
-    top: -50px;
-    right: 0;
-    width: 40px;
-    height: 40px;
-    border-radius: 10px;
-    border: 1px solid var(--border-color);
-    background: var(--bg-card);
-    color: var(--text-primary);
-    font-size: 1rem;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: var(--transition-fast);
-    z-index: 1;
-}
-
-.cert-modal-close:hover {
-    border-color: #ff5f57;
-    color: #ff5f57;
-}
-
-#certModalCanvas {
-    max-width: 100%;
-    max-height: 70vh;
-    border-radius: 12px;
-    box-shadow: var(--shadow-lg);
-}
-
-.cert-modal-actions {
-    display: flex;
-    gap: 16px;
-}
-
-.cert-modal-actions .btn {
-    padding: 10px 20px;
-    font-size: 0.85rem;
-}
-
 /* ============ CONTACT SECTION ============ */
 #contact {
     background: var(--bg-secondary);
@@ -2020,32 +1943,6 @@ section {
     }
 }
 
-/* Certificate PDF loading placeholder / fallback */
-.cert-loading {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    color: var(--text-muted, #9a9ab0);
-    font-size: 0.85rem;
-    text-align: center;
-    padding: 12px;
-}
-.cert-spinner {
-    width: 28px;
-    height: 28px;
-    border-radius: 50%;
-    border: 3px solid rgba(255, 255, 255, 0.15);
-    border-top-color: var(--accent-1, #00d4ff);
-    animation: cert-spin 0.8s linear infinite;
-}
-@keyframes cert-spin { to { transform: rotate(360deg); } }
-.cert-fallback .fa-file-pdf { font-size: 2.5rem; color: var(--accent-1, #00d4ff); }
-.cert-pdf-open { color: var(--accent-1, #00d4ff); font-weight: 600; }
-.cert-pdf-open:hover { text-decoration: underline; }
 
 
 /* Production checklist 2026-12-25: focus visibility, cert empty state, reduced motion */

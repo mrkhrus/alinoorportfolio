@@ -31,10 +31,8 @@ Last updated: 24 December 2026. Full answer file: https://alinoordhuddi.me/llms-
 ## More portfolios
 
 - [Ali Noor — Special Portfolio](https://alinoordhuddi.me/special/): Full-stack creative developer and cyber specialist portfolio.
-- [Portfolio Version 2](https://mrkhrus.github.io/portfolio-version-2/): An earlier version of Ali Noor's portfolio.
 - [Faizan's Portfolio](https://mrkhrus.github.io/faizan-portfolio/): Portfolio built by Ali Noor for Muhammad Faizan Iqbal, aspiring financial analyst.
 - [PixelTap Web App](https://mrkhrus.github.io/pixeltap/): The PixelTap web app.
-- [GitHub Pages Home](https://mrkhrus.github.io/): Ali Noor's GitHub Pages home.
 
 ## Profiles
 
