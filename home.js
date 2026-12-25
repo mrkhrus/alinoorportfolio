@@ -4,6 +4,7 @@
    ============================================ */
 
 document.addEventListener('DOMContentLoaded', () => {
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     // ============ RESUME STYLE DOWNLOADS ============
     const resumeMenu = document.querySelector('.resume-menu');
@@ -320,11 +321,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
         setTimeout(typeText, typingSpeed);
     }
-    typeText();
+    if (prefersReducedMotion) { typingElement.textContent = titles[0]; } else { typeText(); }
 
     // ============ PARTICLE CANVAS ============
     const canvas = document.getElementById('particleCanvas');
-    if (canvas) {
+    if (canvas && !prefersReducedMotion) {
         const ctx = canvas.getContext('2d');
         let particles = [];
         let animationId;
@@ -630,19 +631,25 @@ document.addEventListener('DOMContentLoaded', () => {
     const certFilters = document.querySelectorAll('.cert-filter');
     const certCards = document.querySelectorAll('.certificate-card');
 
+    const certEmpty = document.getElementById('certEmpty');
     certFilters.forEach(btn => {
+        btn.setAttribute('aria-pressed', btn.classList.contains('active') ? 'true' : 'false');
         btn.addEventListener('click', () => {
-            certFilters.forEach(b => b.classList.remove('active'));
+            certFilters.forEach(b => { b.classList.remove('active'); b.setAttribute('aria-pressed', 'false'); });
             btn.classList.add('active');
+            btn.setAttribute('aria-pressed', 'true');
             const filter = btn.getAttribute('data-filter');
+            let visible = 0;
 
             certCards.forEach(card => {
                 if (filter === 'all' || card.getAttribute('data-type') === filter) {
                     card.classList.remove('hidden');
+                    visible++;
                 } else {
                     card.classList.add('hidden');
                 }
             });
+            if (certEmpty) certEmpty.hidden = visible !== 0;
         });
     });
 
