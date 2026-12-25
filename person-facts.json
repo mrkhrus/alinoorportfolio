@@ -55,6 +55,17 @@
       "price_usd": 2.99,
       "published": "2026-12",
       "kdp_select": true
+    },
+    {
+      "title": "Building Learn With Ali: How a Final-Year Student Built a Free NSCT Platform for Pakistan",
+      "author": "Ali Noor",
+      "format": "Paperback",
+      "asin": "B0HXMWK245",
+      "isbn": "9798156477807",
+      "url": "https://www.amazon.com/dp/B0HXMWK245",
+      "price_usd": 9.99,
+      "published": "2026-12-25",
+      "status": "Live"
     }
   ],
   "certificates": {
